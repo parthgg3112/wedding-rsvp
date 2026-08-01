@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#34483B">
+<meta name="description" content="Join Mahima & Parth as they celebrate their wedding festivities on Feb 26-27, 2027 at Hotel Clarks, Khajuraho.">
+<title>Mahima &amp; Parth &mdash; Feb 26-27, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Petit+Formal+Script&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F6F1E7;
+  --paper:#FFFDF9;
+  --ink:#2B2621;
+  --forest:#34483B;
+  --forest-dark:#263A2F;
+  --wine:#6E2A32;
+  --brass:#A9824C;
+  --brass-light:#CBAD82;
+  --brass-text:#8C6A3C;
+  --sage-tint:#EDEEE3;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'EB Garamond', Georgia, serif;
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  transition: font-family 0.3s ease;
+  overflow-x: hidden; /* Prevents horizontal scrolling on mobile */
+}
+
+/* Devanagari Font Override */
+body.lang-hi, body.lang-mr {
+  font-family: 'Noto Serif Devanagari', 'EB Garamond', serif;
+}
+body.lang-hi h1, body.lang-hi h2, body.lang-hi h3,
+body.lang-mr h1, body.lang-mr h2, body.lang-mr h3,
+body.lang-hi .countdown-days, body.lang-mr .countdown-days {
+  font-family: 'Noto Serif Devanagari', 'Fraunces', serif;
+}
+
+img,svg{display:block;max-width:100%;}
+h1,h2,h3{margin:0;font-family:'Fraunces', Georgia, serif;font-weight:500;}
+p{margin:0;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;}
+
+/* ---------- Language Switcher ---------- */
+.lang-switcher {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.lang-btn {
+  background: var(--paper);
+  border: 1px solid var(--brass-light);
+  color: var(--ink);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.lang-btn:hover {
+  border-color: var(--brass);
+}
+.lang-btn.active {
+  background: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+
+/* ---------- Text Photo Mask (For the Names) ---------- */
+.text-photo-mask {
+  background-color: var(--wine); /* Safety fallback color */
+  
+  /* 📸 ADD YOUR PHOTO URL HERE FOR THE NAMES */
+  background-image: url('https://images.unsplash.com/photo-1583939008006-259e86337839?w=1200&q=80');
+  
+  background-size: cover;
+  background-position: center;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-weight: 600 !important;
+}
+
+.eyebrow{
+  font-size:0.75rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--brass-text);
+  text-align:center;
+  font-weight:500;
+}
+
+/* ---------- Divider ---------- */
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;width:fit-content;margin:0 auto;padding:56px 0;}
+.divider-line{width:56px;height:1px;background:var(--brass-light);}
+.divider-diamond{width:7px;height:7px;background:var(--brass);transform:rotate(45deg);}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:100px 24px 48px;
+  text-align:center;
+  position: relative;
+}
+.hero-inner{max-width:640px; width: 100%;}
+
+.hero-fade{opacity:0;animation:heroRise .9s ease forwards;}
+@keyframes heroRise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-names{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.1em;margin:18px 0 22px;}
+.hero-names .name{font-size:clamp(3.5rem,10vw,6rem); letter-spacing:0.01em; word-break: break-word;}
+.hero-names .amp{font-family:'Petit Formal Script', cursive;font-size:clamp(3rem,10vw,5.4rem);color:var(--wine);margin:0 0.15em;line-height:1;}
+body.lang-hi .hero-names .amp, body.lang-mr .hero-names .amp { font-family: 'Noto Serif Devanagari', serif; font-size:clamp(2rem,6vw,3.5rem); color:var(--wine); }
+
+.hero-line{font-size:1.15rem;font-style:italic;margin-bottom:28px; padding: 0 10px;}
+
+.hero-rule{width:64px;height:1px;background:var(--brass);margin:0 auto 28px;transform:scaleX(0);animation:drawRule 1s ease forwards;animation-delay:.75s;}
+@keyframes drawRule{to{transform:scaleX(1);}}
+
+.hero-date{font-family:'Fraunces', serif;font-size:1.2rem;letter-spacing:0.04em;margin-bottom:8px;}
+.hero-venue{font-size:1rem;color:var(--forest);letter-spacing:0.03em;margin-bottom:36px; padding: 0 10px;}
+
+.countdown{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:14px 30px;border:1px solid var(--brass-light);}
+.countdown-days{font-family:'Fraunces', serif;font-size:1.9rem;color:var(--wine);}
+.countdown-label{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--brass-text);}
+
+@keyframes fadeInSimple{to{opacity:1;}}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+.scroll-cue{
+  display:block;margin:40px auto 0;background:none;border:none;color:var(--brass);font-size:1.3rem;
+  opacity:0;
+  animation:fadeInSimple .6s ease 1.4s forwards, bob 2.4s ease-in-out 1.6s infinite;
+}
+
+/* ---------- Sections ---------- */
+.section{max-width:760px;margin:0 auto;padding:20px 24px 96px;}
+.section-tinted{background:var(--sage-tint);}
+.section-tinted .section{padding-top:96px;}
+.section-title{font-size:clamp(1.7rem,4vw,2.3rem);text-align:center;margin-bottom:56px;}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+
+/* ---------- Details ---------- */
+.detail-cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;margin-bottom:36px;}
+.detail-card{background:var(--paper);border:1px solid var(--brass-light);padding:36px 28px;text-align:center;}
+.detail-card h3{font-size:1.4rem;margin-bottom:14px;}
+.detail-time{color:var(--wine);font-style:italic;margin-bottom:14px;}
+.detail-card p{margin-bottom:6px;}
+.detail-note{margin-top:14px;font-size:0.9rem;color:var(--forest);font-style:italic;}
+.dress-code{text-align:center;font-size:1.05rem;letter-spacing:0.02em;color:var(--forest);margin-bottom:36px; padding: 0 20px;}
+.link-button{display:block;margin:0 auto;background:none;border:1px solid var(--brass);color:var(--ink);padding:12px 28px;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;transition:background .3s ease, color .3s ease;}
+.link-button:hover{background:var(--forest);color:var(--ivory);border-color:var(--forest);}
+
+/* ---------- RSVP ---------- */
+.reply-card{max-width:520px;margin:0 auto;background:var(--paper);border:1px solid var(--brass-light);padding:48px 40px;}
+.reply-card .section-title{margin-top:6px;margin-bottom:36px;}
+.reply-card .eyebrow{margin-bottom:10px;}
+#rsvp-form label{display:block;font-size:0.85rem;letter-spacing:0.05em;color:var(--forest);margin-bottom:22px;}
+#rsvp-form fieldset{border:none;padding:0;margin:0 0 22px;}
+#rsvp-form legend{font-size:0.85rem;letter-spacing:0.05em;color:var(--forest);padding:0;margin-bottom:8px;}
+#rsvp-form fieldset label{display:inline-flex;align-items:center;gap:6px;font-size:1rem;color:var(--ink);margin-right:24px;margin-bottom:0;}
+#rsvp-form input[type="text"],
+#rsvp-form input[type="number"],
+#rsvp-form input[type="email"],
+#rsvp-form input[type="datetime-local"],
+#rsvp-form select,
+#rsvp-form textarea{
+  width:100%;margin-top:6px;border:none;border-bottom:1px solid var(--brass-light);background:transparent;
+  padding:8px 2px;font-family:inherit;font-size:1.05rem;color:var(--ink);
+}
+#rsvp-form select{appearance:none;-webkit-appearance:none;border-radius:0;}
+#rsvp-form textarea{resize:vertical;min-height:70px;}
+#rsvp-form input:focus,#rsvp-form select:focus,#rsvp-form textarea:focus{outline:none;border-bottom-color:var(--wine);}
+.rsvp-submit{width:100%;background:var(--forest);color:var(--ivory);border:none;padding:16px;font-size:0.85rem;letter-spacing:0.18em;text-transform:uppercase;margin-top:8px;transition:background .3s ease;}
+.rsvp-submit:hover{background:var(--forest-dark);}
+.rsvp-submit:disabled{opacity: 0.7; cursor: not-allowed;}
+
+/* ---------- FAQ ---------- */
+.accordion-item{border-bottom:1px solid var(--brass-light);}
+.accordion-trigger{width:100%;background:none;border:none;padding:20px 4px;display:flex;justify-content:space-between;align-items:center;font-family:inherit;font-size:1.1rem;color:var(--ink);text-align:left;}
+.chevron{color:var(--brass);transition:transform .3s ease;font-size:1rem;}
+.accordion-item.open .chevron{transform:rotate(180deg);}
+.accordion-panel{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.accordion-panel p{padding:0 4px 20px;font-size:1rem;color:var(--forest);}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--forest-dark);color:var(--ivory);text-align:center;padding:80px 24px 60px;}
+.crest{margin:0 auto 24px;}
+.site-footer p.tagline{font-family:inherit;font-size:1.2rem;margin-bottom:28px;}
+
+/* ---------- Floating RSVP ---------- */
+.floating-rsvp{
+  position:fixed;bottom:24px;right:24px;background:var(--wine);color:var(--ivory);text-decoration:none;
+  padding:14px 26px;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;
+  box-shadow:0 8px 24px rgba(43,38,33,0.25);opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .4s ease, transform .4s ease;z-index:50;
+}
+.floating-rsvp.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+
+/* Mobile Optimization Overrides */
+@media (max-width:640px){
+  .reply-card{padding:36px 24px;}
+  .section{padding:16px 20px 72px;}
+  .lang-switcher{top: 16px; right: 16px;}
+  #rsvp-form fieldset label { display: flex; margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation:none !important;transition:none !important;}
+  .reveal,.hero-fade,.hero-rule,.scroll-cue{opacity:1 !important;transform:none !important;}
+}
+</style>
+</head>
+<body class="lang-en">
+
+<!-- Language Switcher -->
+<div class="lang-switcher">
+  <button type="button" class="lang-btn active" data-lang="en">EN</button>
+  <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+  <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow hero-fade" style="animation-delay:.1s" data-i18n="hero-eyebrow">Together with their families</p>
+    
+    <!-- Vertically Stacked Names with text-photo-mask -->
+    <div class="hero-names hero-fade" style="flex-direction: column; align-items: center; animation-delay:.3s">
+      <span class="name text-photo-mask" data-i18n="name-mahima">Mahima</span>
+      <span class="amp" data-i18n="amp">&amp;</span>
+      <span class="name text-photo-mask" data-i18n="name-parth">Parth</span>
+    </div>
+    
+    <p class="hero-line hero-fade" style="animation-delay:.55s" data-i18n="hero-line">request the honor of your presence<br>as they celebrate their wedding festivities</p>
+    <div class="hero-rule"></div>
+    <p class="hero-date hero-fade" style="animation-delay:.85s" data-i18n="hero-date">February 26th &amp; 27th<br>Two Thousand Twenty-Seven</p>
+    <p class="hero-venue hero-fade" style="animation-delay:1.0s" data-i18n="hero-venue">Hotel Clarks &middot; Khajuraho, MP, India</p>
+    <div class="countdown hero-fade" style="animation-delay:1.15s">
+      <span class="countdown-days" id="countdown-days">&ndash;</span>
+      <span class="countdown-label" id="countdown-label" data-i18n="days-to-go">Days To Go</span>
+    </div>
+    <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scroll to learn more">&darr;</button>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span class="divider-line"></span><span class="divider-diamond"></span><span class="divider-line"></span></div>
+
+<div class="section-tinted">
+<section class="section reveal" id="details">
+  <h2 class="section-title" data-i18n="title-details">The Details</h2>
+  <div class="detail-cards">
+    <!-- Event 1: Tilak -->
+    <div class="detail-card">
+      <h3 data-i18n="event-tilak">Tilak &amp; Faldaan</h3>
+      <p class="detail-time"><span data-i18n="date-26">26th February 2027</span> &middot; <span data-i18n="time-tilak">1:30 PM</span></p>
+      <p data-i18n="loc-mandap">Mandap Hall</p>
+      <p data-i18n="loc-hotel">Hotel Clarks, Khajuraho</p>
+      <p class="detail-note" data-i18n="dress-placeholder">[Dress Code: To be announced]</p>
+    </div>
+    <!-- Event 2: Sangeet -->
+    <div class="detail-card">
+      <h3 data-i18n="event-sangeet">Engagement &amp; Sangeet</h3>
+      <p class="detail-time"><span data-i18n="date-26">26th February 2027</span> &middot; <span data-i18n="time-sangeet">7:00 PM</span></p>
+      <p data-i18n="loc-pool">Pool Side Garden</p>
+      <p data-i18n="loc-hotel">Hotel Clarks, Khajuraho</p>
+      <p class="detail-note" data-i18n="dress-placeholder">[Dress Code: To be announced]</p>
+    </div>
+    <!-- Event 3: Haldi -->
+    <div class="detail-card">
+      <h3 data-i18n="event-haldi">Haldi Ceremony</h3>
+      <p class="detail-time"><span data-i18n="date-27">27th February 2027</span> &middot; <span data-i18n="time-haldi">11:00 AM</span></p>
+      <p data-i18n="loc-pool">Pool Side Garden</p>
+      <p data-i18n="loc-hotel">Hotel Clarks, Khajuraho</p>
+      <p class="detail-note" data-i18n="dress-placeholder">[Dress Code: To be announced]</p>
+    </div>
+    <!-- Event 4: Mangalasthak -->
+    <div class="detail-card">
+      <h3 data-i18n="event-mangalasthak">Mangalasthak</h3>
+      <p class="detail-time"><span data-i18n="date-27">27th February 2027</span> &middot; <span data-i18n="time-mangalasthak">3:00 PM</span></p>
+      <p data-i18n="loc-mandap">Mandap Hall</p>
+      <p data-i18n="loc-hotel">Hotel Clarks, Khajuraho</p>
+      <p class="detail-note" data-i18n="dress-placeholder">[Dress Code: To be announced]</p>
+    </div>
+    <!-- Event 5: Baraat -->
+    <div class="detail-card">
+      <h3 data-i18n="event-baraat">Baraat</h3>
+      <p class="detail-time"><span data-i18n="date-27">27th February 2027</span> &middot; <span data-i18n="time-baraat">6:00 PM</span></p>
+      <p data-i18n="loc-hotel">Hotel Clarks, Khajuraho</p>
+      <p class="detail-note" data-i18n="dress-placeholder">[Dress Code: To be announced]</p>
+    </div>
+    <!-- Event 6: Wedding & Reception -->
+    <div class="detail-card">
+      <h3 data-i18n="event-wedding">Wedding &amp; Reception</h3>
+      <p class="detail-time"><span data-i18n="date-27">27th February 2027</span> &middot; <span data-i18n="time-wedding">8:00 PM</span></p>
+      <p data-i18n="loc-pool">Pool Side Garden</p>
+      <p data-i18n="loc-hotel">Hotel Clarks, Khajuraho</p>
+      <p class="detail-note" data-i18n="dress-placeholder">[Dress Code: To be announced]</p>
+    </div>
+  </div>
+  
+  <!-- The gentle dress code note -->
+  <p class="dress-code" data-i18n="dress-note">We would love it if you wear the respective dress code. It is not mandatory, but would be nice!</p>
+  
+  <button type="button" class="link-button" id="calendar-btn" data-i18n="btn-calendar">Add to Calendar</button>
+</section>
+</div>
+
+<section class="section reveal" id="rsvp">
+  <div class="reply-card">
+    <p class="eyebrow" data-i18n="rsvp-eyebrow">The Favor of a Reply is Requested</p>
+    <h2 class="section-title" data-i18n="rsvp-title">by the First of January</h2>
+    
+    <!-- ⚠️ REPLACE 'YOUR_GOOGLE_WEB_APP_URL_HERE' WITH YOUR GOOGLE APPS SCRIPT URL -->
+    <form id="rsvp-form" action="https://script.google.com/macros/s/AKfycbzh6K4IvHzU68XWl1tESxQaZNEBilGo6N1ZGPSVIOY4ibMbDUpYmt_Z8YMF28ugMaVo/exec">
+      <label for="rsvp-name">
+        <span data-i18n="form-name">Full name(s)</span>
+        <input type="text" id="rsvp-name" name="Names" required>
+      </label>
+      <label for="rsvp-email">
+        <span data-i18n="form-email">Email address</span>
+        <input type="email" id="rsvp-email" name="Email" required>
+      </label>
+      <fieldset>
+        <legend data-i18n="form-attending">Will you be attending?</legend>
+        <label><input type="radio" name="Attending" value="Yes" required> <span data-i18n="form-yes">Joyfully accepts</span></label>
+        <label><input type="radio" name="Attending" value="No" required> <span data-i18n="form-no">Regretfully declines</span></label>
+      </fieldset>
+      <div id="rsvp-attending-fields">
+        
+        <label for="rsvp-arrival">
+          <span data-i18n="form-arrival" style="display:block; margin-bottom:2px;">Tentative arrival date & time</span>
+          <span data-i18n="form-arrival-desc" style="font-size:0.75rem; font-style:italic; opacity:0.8;">To help us coordinate arrangements.</span>
+          <input type="datetime-local" id="rsvp-arrival" name="Arrival">
+        </label>
+
+        <label for="rsvp-guests">
+          <span data-i18n="form-guests">Total number of guests attending</span>
+          <input type="number" id="rsvp-guests" name="Number of Guests" min="1" max="10" value="1">
+        </label>
+        
+        <label for="rsvp-id">
+          <span data-i18n="form-id" style="display:block; margin-bottom:2px;">Upload Identity Proof(s)</span>
+          <span data-i18n="form-id-desc" style="font-size:0.75rem; font-style:italic; opacity:0.8;">Please attach an ID for each guest attending.</span>
+          <input type="file" id="rsvp-id" name="files" multiple accept="image/*,.pdf" style="border:none; padding-left:0;">
+        </label>
+        
+        <label for="rsvp-song">
+          <span data-i18n="form-song">Sangeet song request</span>
+          <input type="text" id="rsvp-song" name="Song Request" data-i18n-placeholder="form-song-pl" placeholder="A song that will get you on the dance floor">
+        </label>
+      </div>
+      <label for="rsvp-note">
+        <span data-i18n="form-note">A note for the couple</span>
+        <textarea id="rsvp-note" name="Message"></textarea>
+      </label>
+      <button type="submit" class="rsvp-submit" data-i18n="btn-submit">Send Reply</button>
+    </form>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><span class="divider-line"></span><span class="divider-diamond"></span><span class="divider-line"></span></div>
+
+<section class="section reveal" id="faq">
+  <h2 class="section-title" data-i18n="title-faq">Questions</h2>
+  <div class="accordion">
+    <div class="accordion-item">
+      <button type="button" class="accordion-trigger"><span data-i18n="faq-q1">What should I wear?</span><span class="chevron">&#8964;</span></button>
+      <div class="accordion-panel"><p data-i18n="faq-a1">We have provided a suggested dress code for each event above! While we would love to see you in the respective themes, please know it is completely optional. Traditional Indian attire or Western formal wear is always highly welcomed. Keep in mind that a few of our events are outdoors, so block heels or comfortable flats are recommended.</p></div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-trigger"><span data-i18n="faq-q2">When should I arrive?</span><span class="chevron">&#8964;</span></button>
+      <div class="accordion-panel"><p data-i18n="faq-a2">We recommend arriving in Khajuraho by the morning of the 26th so you can get settled into your room before the festivities kick off in the afternoon.</p></div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-trigger"><span data-i18n="faq-q3">What is the weather like?</span><span class="chevron">&#8964;</span></button>
+      <div class="accordion-panel"><p data-i18n="faq-a3">Late February in Madhya Pradesh is generally beautiful. Expect warm, pleasant days and slightly cooler evenings. We recommend bringing a light shawl or jacket for the outdoor night events.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <svg class="crest" width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="46" cy="46" r="44" stroke="#CBAD82" stroke-width="1"/>
+    <circle cx="46" cy="46" r="38" stroke="#CBAD82" stroke-width="1"/>
+    <text x="46" y="55" text-anchor="middle" font-family="Fraunces, serif" font-size="26" fill="#F6F1E7"><tspan data-i18n="crest-m">M</tspan><tspan fill="#CBAD82" font-family="'Petit Formal Script', cursive" font-size="20" dx="1" data-i18n="crest-amp">&amp;</tspan><tspan data-i18n="crest-p">P</tspan></text>
+  </svg>
+  <p class="tagline" data-i18n="footer-tagline">We can't wait to celebrate with you.</p>
+</footer>
+
+<a href="#rsvp" class="floating-rsvp" id="floating-rsvp" data-i18n="btn-rsvp">RSVP</a>
+
+<script>
+// ----- Translations Dictionary -----
+const dict = {
+  "en": {
+    "hero-eyebrow": "Together with their families",
+    "name-mahima": "Mahima",
+    "amp": "&",
+    "name-parth": "Parth",
+    "hero-line": "request the honor of your presence<br>as they celebrate their wedding festivities",
+    "hero-date": "February 26th &amp; 27th<br>Two Thousand Twenty-Seven",
+    "hero-venue": "Hotel Clarks &middot; Khajuraho, MP, India",
+    "days-to-go": "Days To Go",
+    "just-married": "Just Married",
+    "title-details": "The Details",
+    "event-tilak": "Tilak & Faldaan",
+    "event-sangeet": "Engagement & Sangeet",
+    "event-haldi": "Haldi Ceremony",
+    "event-mangalasthak": "Mangalasthak",
+    "event-baraat": "Baraat",
+    "event-wedding": "Wedding & Reception",
+    "date-26": "26th February 2027",
+    "date-27": "27th February 2027",
+    "time-tilak": "1:30 PM",
+    "time-sangeet": "7:00 PM",
+    "time-haldi": "11:00 AM",
+    "time-mangalasthak": "3:00 PM",
+    "time-baraat": "6:00 PM",
+    "time-wedding": "8:00 PM",
+    "loc-mandap": "Mandap Hall",
+    "loc-pool": "Pool Side Garden",
+    "loc-hotel": "Hotel Clarks, Khajuraho",
+    "dress-placeholder": "[Dress Code: To be announced]",
+    "dress-note": "We have provided a suggested dress code for each event. While we would love to see you in these themes, please know it is completely optional!",
+    "btn-calendar": "Add to Calendar",
+    "rsvp-eyebrow": "The Favor of a Reply is Requested",
+    "rsvp-title": "by the First of January",
+    "form-name": "Full name(s)",
+    "form-email": "Email address",
+    "form-attending": "Will you be attending?",
+    "form-yes": "Joyfully accepts",
+    "form-no": "Regretfully declines",
+    "form-arrival": "Tentative arrival date & time",
+    "form-arrival-desc": "To help us coordinate arrangements.",
+    "form-guests": "Total number of guests attending",
+    "form-id": "Upload Identity Proof(s)",
+    "form-id-desc": "Please attach an ID for each guest attending.",
+    "form-song": "Sangeet song request",
+    "form-song-pl": "A song that will get you on the dance floor",
+    "form-note": "A note for the couple",
+    "btn-submit": "Send Reply",
+    "title-faq": "Questions",
+    "faq-q1": "What should I wear?",
+    "faq-a1": "We have provided a suggested dress code for each event above! While we would love to see you in the respective themes, please know it is completely optional. Traditional Indian attire or Western formal wear is always highly welcomed. Keep in mind that a few of our events are outdoors, so block heels or comfortable flats are recommended.",
+    "faq-q2": "When should I arrive?",
+    "faq-a2": "We recommend arriving by 11:00 AM or noon on the 26th. This aligns well with standard hotel check-in times and gives you plenty of time to settle into your room and freshen up before the first event kicks off at 1:30 PM.",
+    "faq-q3": "What is the weather like?",
+    "faq-a3": "Late February in Madhya Pradesh is generally beautiful. Expect warm, pleasant days and slightly cooler evenings. We recommend bringing a light shawl or jacket for the outdoor night events.",
+    "crest-m": "M",
+    "crest-amp": "&",
+    "crest-p": "P",
+    "footer-tagline": "We can't wait to celebrate with you.",
+    "btn-rsvp": "RSVP",
+    "success-title": "Thank You!",
+    "success-desc": "Your RSVP has been successfully sent."
+  },
+  "hi": {
+    "hero-eyebrow": "अपने परिवारों के साथ",
+    "name-mahima": "महिमा",
+    "amp": "व",
+    "name-parth": "पार्थ",
+    "hero-line": "अपने विवाह समारोह में<br>आपकी गरिमामयी उपस्थिति की कामना करते हैं",
+    "hero-date": "26 और 27 फरवरी<br>दो हज़ार सत्ताईस",
+    "hero-venue": "होटल क्लार्क्स &middot; खजुराहो, मध्य प्रदेश",
+    "days-to-go": "दिन शेष",
+    "just-married": "विवाहित",
+    "title-details": "कार्यक्रम विवरण",
+    "event-tilak": "तिलक और फलदान",
+    "event-sangeet": "सगाई और संगीत",
+    "event-haldi": "हल्दी समारोह",
+    "event-mangalasthak": "मंगलाष्टक",
+    "event-baraat": "बरात",
+    "event-wedding": "विवाह और रिसेप्शन",
+    "date-26": "26 फरवरी 2027",
+    "date-27": "27 फरवरी 2027",
+    "time-tilak": "दोपहर 1:30 बजे",
+    "time-sangeet": "शाम 7:00 बजे",
+    "time-haldi": "सुबह 11:00 बजे",
+    "time-mangalasthak": "दोपहर 3:00 बजे",
+    "time-baraat": "शाम 6:00 बजे",
+    "time-wedding": "रात 8:00 बजे",
+    "loc-mandap": "मंडप हॉल",
+    "loc-pool": "पूल साइड गार्डन",
+    "loc-hotel": "होटल क्लार्क्स, खजुराहो",
+    "dress-placeholder": "[ड्रेस कोड: जल्द बताया जाएगा]",
+    "dress-note": "हमने प्रत्येक कार्यक्रम के लिए एक ड्रेस कोड का सुझाव दिया है। हालाँकि हमें आपको इन थीम्स में देखकर बहुत खुशी होगी, लेकिन कृपया ध्यान दें कि यह पूरी तरह से आपकी इच्छा पर निर्भर है!",
+    "btn-calendar": "कैलेंडर में जोड़ें",
+    "rsvp-eyebrow": "कृपया अपना उत्तर दें",
+    "rsvp-title": "1 जनवरी से पहले",
+    "form-name": "पूरा नाम",
+    "form-email": "ईमेल पता",
+    "form-attending": "क्या आप शामिल होंगे?",
+    "form-yes": "सहर्ष स्वीकार",
+    "form-no": "खेद सहित अस्वीकार",
+    "form-arrival": "आगमन की संभावित तिथि और समय",
+    "form-arrival-desc": "ताकि हम आपके स्वागत की व्यवस्था कर सकें।",
+    "form-guests": "शामिल होने वाले अतिथियों की संख्या",
+    "form-id": "पहचान पत्र अपलोड करें",
+    "form-id-desc": "कृपया होटल चेक-इन के लिए प्रत्येक अतिथि का आईडी संलग्न करें।",
+    "form-song": "संगीत के लिए गाने की फरमाइश",
+    "form-song-pl": "कोई गीत जिस पर आप नाचना चाहें",
+    "form-note": "दंपति के लिए संदेश",
+    "btn-submit": "उत्तर भेजें",
+    "title-faq": "सामान्य प्रश्न",
+    "faq-q1": "मुझे क्या पहनना चाहिए?",
+    "faq-a1": "हमने ऊपर प्रत्येक कार्यक्रम के लिए एक ड्रेस कोड सुझाया है! हालांकि हम आपको उस थीम में देखना पसंद करेंगे, लेकिन यह पूरी तरह से आपकी इच्छा पर निर्भर है। पारंपरिक भारतीय या पश्चिमी औपचारिक परिधान का हमेशा स्वागत है। ध्यान रखें कि कुछ कार्यक्रम खुले आसमान के नीचे हैं, इसलिए आरामदायक फुटवियर पहनने की सलाह दी जाती है।",
+    "faq-q2": "मुझे कब पहुंचना चाहिए?",
+    "faq-a2": "हम 26 तारीख को सुबह 11:00 बजे या दोपहर तक खजुराहो पहुंचने की सलाह देते हैं। यह होटल के चेक-इन समय के बिल्कुल अनुकूल है, जिससे आपको दोपहर 1:30 बजे पहले कार्यक्रम के शुरू होने से पहले अपने कमरे में आराम करने का पर्याप्त समय मिल जाएगा।",
+    "faq-q3": "मौसम कैसा रहेगा?",
+    "faq-a3": "मध्य प्रदेश में फरवरी के अंत में मौसम आमतौर पर सुंदर होता है। दिन गर्म और सुखद होते हैं, और शामें थोड़ी ठंडी होती हैं। रात के कार्यक्रमों के लिए हल्की शॉल या जैकेट लाने की सलाह दी जाती है।",
+    "crest-m": "म",
+    "crest-amp": "व",
+    "crest-p": "पा",
+    "footer-tagline": "हम आपके साथ जश्न मनाने का बेसब्री से इंतजार कर रहे हैं।",
+    "btn-rsvp": "उत्तर दें",
+    "success-title": "धन्यवाद!",
+    "success-desc": "आपका उत्तर सफलतापूर्वक भेज दिया गया है।"
+  },
+  "mr": {
+    "hero-eyebrow": "त्यांच्या परिवारासह",
+    "name-mahima": "महिमा",
+    "amp": "आणि",
+    "name-parth": "पार्थ",
+    "hero-line": "त्यांच्या विवाह सोहळ्याला<br>आपली उपस्थिती प्रार्थनीय आहे",
+    "hero-date": "26 आणि 27 फेब्रुवारी<br>दोन हजार सत्तावीस",
+    "hero-venue": "हॉटेल क्लार्क्स &middot; खजुराहो, मध्य प्रदेश",
+    "days-to-go": "दिवस बाकी",
+    "just-married": "विवाहित",
+    "title-details": "कार्यक्रमाचा तपशील",
+    "event-tilak": "तिलक आणि फलदान",
+    "event-sangeet": "साखरपुडा आणि संगीत",
+    "event-haldi": "हळदी समारंभ",
+    "event-mangalasthak": "मंगलाष्टक",
+    "event-baraat": "वरात",
+    "event-wedding": "विवाह आणि रिसेप्शन",
+    "date-26": "26 फेब्रुवारी 2027",
+    "date-27": "27 फेब्रुवारी 2027",
+    "time-tilak": "दुपारी 1:30",
+    "time-sangeet": "संध्याकाळी 7:00",
+    "time-haldi": "सकाळी 11:00",
+    "time-mangalasthak": "दुपारी 3:00",
+    "time-baraat": "संध्याकाळी 6:00",
+    "time-wedding": "रात्री 8:00",
+    "loc-mandap": "मंडप हॉल",
+    "loc-pool": "पूल साईड गार्डन",
+    "loc-hotel": "हॉटेल क्लार्क्स, खजुराहो",
+    "dress-placeholder": "[ड्रेस कोड: लवकरच कळवले जाईल]",
+    "dress-note": "आम्ही प्रत्येक कार्यक्रमासाठी एक ड्रेस कोड सुचवला आहे. आम्हाला तुम्हाला या वेषभूषेत पाहायला नक्कीच आवडेल, परंतु कृपया लक्षात ठेवा की हे पूर्णपणे ऐच्छिक आहे!",
+    "btn-calendar": "कॅलेंडरमध्ये जोडा",
+    "rsvp-eyebrow": "कृपया आपला प्रतिसाद द्या",
+    "rsvp-title": "1 जानेवारी पूर्वी",
+    "form-name": "पूर्ण नाव",
+    "form-email": "ईमेल पत्ता",
+    "form-attending": "तुम्ही उपस्थित राहणार आहात का?",
+    "form-yes": "आनंदाने स्वीकारत आहोत",
+    "form-no": "खेदाने नकार",
+    "form-arrival": "येण्याची अंदाजित तारीख आणि वेळ",
+    "form-arrival-desc": "आम्हाला स्वागताची व्यवस्था करण्यासाठी मदत व्हावी.",
+    "form-guests": "उपस्थित राहणाऱ्या पाहुण्यांची संख्या",
+    "form-id": "ओळखपत्र अपलोड करा",
+    "form-id-desc": "कृपया हॉटेल चेक-इनसाठी प्रत्येक अतिथीचे ओळखपत्र जोडा.",
+    "form-song": "संगीतासाठी गाण्याची फर्माईश",
+    "form-song-pl": "एखादे गाणे ज्यावर तुम्ही नाचू इच्छिता",
+    "form-note": "वर-वधूसाठी संदेश",
+    "btn-submit": "प्रतिसाद पाठवा",
+    "title-faq": "सामान्य प्रश्न",
+    "faq-q1": "मी काय परिधान करावे?",
+    "faq-a1": "आम्ही वर प्रत्येक कार्यक्रमासाठी एक ड्रेस कोड सुचवला आहे! आम्हाला तुम्हाला त्या थीममध्ये पाहायला नक्की आवडेल, परंतु हे पूर्णपणे ऐच्छिक आहे. पारंपारिक भारतीय किंवा पाश्चिमात्य औपचारिक पोशाखाचे नेहमीच स्वागत आहे. कृपया लक्षात ठेवा की काही कार्यक्रम बाहेर आहेत, त्यामुळे आरामदायक पादत्राणे घालण्याची शिफारस केली जाते.",
+    "faq-q2": "मी कधी पोहोचावे?",
+    "faq-a2": "आम्ही 26 तारखेला सकाळी 11:00 वाजता किंवा दुपारपर्यंत खजुराहो येथे पोहोचण्याची शिफारस करतो. हे हॉटेलच्या चेक-इन वेळेनुसार अगदी योग्य आहे, जेणेकरून दुपारी 1:30 वाजता पहिला कार्यक्रम सुरू होण्यापूर्वी तुम्हाला तुमच्या रूममध्ये आराम करण्यासाठी आणि ताजेतवाने होण्यासाठी पुरेसा वेळ मिळेल.",
+    "faq-q3": "हवामान कसे असेल?",
+    "faq-a3": "मध्य प्रदेशात फेब्रुवारीच्या अखेरीस हवामान साधारणपणे आल्हाददायक असते. दिवस उबदार आणि सुखद असतात, तर संध्याकाळ थोडी थंड असते. रात्रीच्या बाहेरील कार्यक्रमांसाठी हलकी शाल किंवा जॅकेट आणण्याची शिफारस करतो.",
+    "crest-m": "म",
+    "crest-amp": "व",
+    "crest-p": "पा",
+    "footer-tagline": "आम्ही तुमच्यासोबत आनंद साजरा करण्यासाठी उत्सुक आहोत.",
+    "btn-rsvp": "प्रतिसाद",
+    "success-title": "धन्यवाद!",
+    "success-desc": "तुमचा प्रतिसाद यशस्वीरित्या पाठवला गेला आहे."
+  }
+};
+
+// ----- Language Switcher Logic -----
+let currentLang = localStorage.getItem('wedding_lang') || 'en';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('wedding_lang', lang);
+  
+  // Update body class for fonts
+  document.body.className = `lang-${lang}`;
+  
+  // Update active button state
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  
+  // Update all translatable elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[lang][key]) {
+      el.innerHTML = dict[lang][key];
+    }
+  });
+
+  // Update all placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[lang][key]) {
+      el.placeholder = dict[lang][key];
+    }
+  });
+
+  updateCountdown();
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => setLanguage(e.target.dataset.lang));
+});
+
+// Initialize on load
+setLanguage(currentLang);
+
+
+// ----- Countdown -----
+function updateCountdown(){
+  var target = new Date('2027-02-26T10:00:00');
+  var now = new Date();
+  var diff = target.getTime() - now.getTime();
+  var daysEl = document.getElementById('countdown-days');
+  var labelEl = document.getElementById('countdown-label');
+  
+  if (diff <= 0) {
+    daysEl.innerHTML = '\u2665';
+    labelEl.innerHTML = dict[currentLang]["just-married"];
+  } else {
+    daysEl.innerHTML = Math.ceil(diff / 86400000);
+    labelEl.innerHTML = dict[currentLang]["days-to-go"];
+  }
+}
+setInterval(updateCountdown, 60000);
+
+// ----- Scroll cue -----
+document.getElementById('scroll-cue').addEventListener('click', function(){
+  document.getElementById('details').scrollIntoView({behavior:'smooth'});
+});
+
+// ----- Add to calendar -----
+document.getElementById('calendar-btn').addEventListener('click', function(){
+  var text = encodeURIComponent("Mahima & Parth's Wedding Festivities");
+  var dates = '20270226T100000/20270227T233000';
+  var details = encodeURIComponent('Join us for two days of joyous celebration!');
+  var location = encodeURIComponent('Hotel Clarks, Khajuraho, Madhya Pradesh, India');
+  var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + text + '&dates=' + dates + '&details=' + details + '&location=' + location;
+  window.open(url, '_blank');
+});
+
+// ----- Conditional RSVP fields -----
+var attendingRadios = document.querySelectorAll('input[name="Attending"]');
+var attendingFields = document.getElementById('rsvp-attending-fields');
+var guestsInput = document.getElementById('rsvp-guests');
+attendingRadios.forEach(function(radio){
+  radio.addEventListener('change', function(){
+    if (radio.checked) {
+      if (radio.value === 'No') {
+        attendingFields.style.display = 'none';
+        guestsInput.value = '0';
+      } else {
+        attendingFields.style.display = '';
+        guestsInput.value = '1';
+      }
+    }
+  });
+});
+
+// ----- Reveal on scroll -----
+var revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(function(el){ io.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+}
+
+// ----- Floating RSVP button -----
+var floatingRsvp = document.getElementById('floating-rsvp');
+var heroSection = document.getElementById('top');
+if ('IntersectionObserver' in window) {
+  var heroObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      floatingRsvp.classList.toggle('visible', !entry.isIntersecting);
+    });
+  }, {threshold:0});
+  heroObserver.observe(heroSection);
+}
+
+// ----- Accordion -----
+document.querySelectorAll('.accordion-trigger').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var item = btn.closest('.accordion-item');
+    var panel = item.querySelector('.accordion-panel');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.accordion-item.open').forEach(function(openItem){
+      if (openItem !== item) {
+        openItem.classList.remove('open');
+        openItem.querySelector('.accordion-panel').style.maxHeight = null;
+      }
+    });
+    if (isOpen) {
+      item.classList.remove('open');
+      panel.style.maxHeight = null;
+    } else {
+      item.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  });
+});
+
+// ----- Connect Form to Google Sheets (Upgraded with Arrival Time & Debugging) -----
+const rsvpForm = document.getElementById('rsvp-form');
+const submitBtn = rsvpForm.querySelector('.rsvp-submit');
+const fileInput = document.getElementById('rsvp-id');
+
+// Helper function to turn files into Base64 for Google Sheets
+function getBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => {
+      let encoded = reader.result.toString().replace(/^data:(.*,)?/, '');
+      if ((encoded.length % 4) > 0) encoded += '='.repeat(4 - (encoded.length % 4));
+      resolve({ name: file.name, type: file.type, base64: encoded });
+    };
+    reader.onerror = error => reject(error);
+  });
+}
+
+rsvpForm.addEventListener('submit', async function(e) {
+  e.preventDefault(); 
+  
+  submitBtn.innerHTML = "Processing (This may take a moment)...";
+  submitBtn.disabled = true;
+
+  try {
+    // 1. Collect standard text data
+    let payload = {
+      Names: document.getElementById('rsvp-name').value,
+      Email: document.getElementById('rsvp-email').value,
+      Attending: document.querySelector('input[name="Attending"]:checked').value,
+      Guests: document.getElementById('rsvp-guests').value,
+      Arrival: document.getElementById('rsvp-arrival').value, 
+      Song: document.getElementById('rsvp-song').value,
+      Message: document.getElementById('rsvp-note').value,
+      files: []
+    };
+
+    // 2. Process image uploads if they said 'Yes' to attending
+    if (payload.Attending === 'Yes' && fileInput.files.length > 0) {
+      for (let i = 0; i < fileInput.files.length; i++) {
+        let base64File = await getBase64(fileInput.files[i]);
+        payload.files.push(base64File);
+      }
+    }
+
+    // 3. Send securely to the Google Web App URL specified in the form action
+    const googleAppUrl = rsvpForm.action;
+
+    const response = await fetch(googleAppUrl, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8" // Bypasses CORS issues
+      }
+    });
+
+    // 4. Read what Google sends back
+    const resultText = await response.text();
+
+    if (resultText === "Success") {
+      // Hide form and show Success
+      rsvpForm.innerHTML = `<div style="text-align:center; padding: 40px 0; color: var(--forest);">
+                              <h3 style="font-size: 1.5rem; margin-bottom: 10px;" data-i18n="success-title">Thank You!</h3>
+                              <p data-i18n="success-desc">Your RSVP has been successfully sent.</p>
+                            </div>`;
+      setLanguage(currentLang); 
+    } else {
+      // If Google sends back an error, it throws here
+      throw new Error("Google Script Error: " + resultText);
+    }
+    
+  } catch (error) {
+    console.error(error);
+    submitBtn.innerHTML = "Error! Try Again. (Check Console)";
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
